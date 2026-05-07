@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Recargas Cook</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: #0a0a0a;
+    color: white;
+    text-align: center;
+}
+
+header{
+    background: linear-gradient(90deg, blue, red);
+    padding: 20px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card{
+    background: #111;
+    border: 2px solid blue;
+    border-radius: 15px;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: scale(1.05);
+    border-color: red;
+}
+
+button{
+    background: linear-gradient(90deg, blue, red);
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: scale(1.1);
+    box-shadow: 0 0 10px red;
+}
+
+.carrito{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: black;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid red;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>🔥 Recargas Cook 🔥</header>
+
+<div class="container">
+
+<div class="card">
+<h3>50+1 oro</h3>
+<p>$10 MXN</p>
+<button onclick="comprar('50+1 oro')">Comprar</button>
+</div>
+
+<div class="card">
+<h3>100+9 oro</h3>
+<p>$15 MXN</p>
+<button onclick="comprar('100+9 oro')">Comprar</button>
+</div>
+
+<div class="card">
+<h3>500+40 oro</h3>
+<p>$79 MXN</p>
+<button onclick="comprar('500+40 oro')">Comprar</button>
+</div>
+
+<div class="card">
+<h3>1000+100 oro</h3>
+<p>$160 MXN</p>
+<button onclick="comprar('1000+100 oro')">Comprar</button>
+</div>
+
+<div class="card">
+<h3>2000+260 oro</h3>
+<p>$310 MXN</p>
+<button onclick="comprar('2000+260 oro')">Comprar</button>
+</div>
+
+<div class="card">
+<h3>5000+800 oro</h3>
+<p>$750 MXN</p>
+<button onclick="comprar('5000+800 oro')">Comprar</button>
+</div>
+
+</div>
+
+<div class="carrito">
+🛒 Carrito: <span id="item">Nada seleccionado</span><br><br>
+<button onclick="enviar()">Ir a WhatsApp</button>
+</div>
+
+<script>
+let producto = "";
+
+function comprar(item){
+    producto = item;
+    document.getElementById("item").innerText = item;
+}
+
+function enviar(){
+    if(producto === ""){
+        alert("Selecciona una recarga primero");
+        return;
+    }
+
+    let numero = "525660611130";
+    let mensaje = "Hola, quiero comprar " + producto;
+
+    let url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
